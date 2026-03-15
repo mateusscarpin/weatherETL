@@ -3,7 +3,7 @@ import pandas as pd
 TEMPERATURA_LIMITE_ALTA = 30 
 UMIDADE_LIMITE_BAIXA = 30
 
-def verifica_condicoes(temperatura, umidade):
+def verificar_condicoes(temperatura, umidade):
     motivos = []
     if temperatura >= TEMPERATURA_LIMITE_ALTA:
         motivos.append("Temperatura elevada")
@@ -11,7 +11,7 @@ def verifica_condicoes(temperatura, umidade):
         motivos.append("Umidade baixa")
     return motivos
 
-def analisa_condicoes(arquivo="dados_clima.csv"):
+def analisar_condicoes(arquivo="dados_clima.csv"):
     try:
         df = pd.read_csv(arquivo)
         if df.empty:
@@ -24,7 +24,7 @@ def analisa_condicoes(arquivo="dados_clima.csv"):
         print(f"{'-'*80}")
 
         for i, linha in df_novo.iterrows():
-            alerta = verifica_condicoes(linha['temp_celsius'], linha['umidade'])
+            alerta = verificar_condicoes(linha['temp_celsius'], linha['umidade'])
             status_texto = ' e '.join(alerta) if alerta else "Condições ideais"
             temp_formatada = f"{linha['temp_celsius']:>5.1f}°C"
             umid_formatada = f"{linha['umidade']:>3.0f}%"

@@ -6,8 +6,9 @@ Este projeto implementa um pipeline de ETL para monitoramento climático de cida
 ![Arquitetura do Projeto](./arquitetura_weatherETL.png)
 
 ## Funcionamento
-   Extração: Consumo de dados (JSON) via requisições HTTP.
+   Extração: Dados (JSON) via requisições HTTP.
    Transformação: Extrai e organiza informações climáticas das cidades e retorna um DataFrame com os dados processados.
-   Carga: Persistência dos dados em arquivos CSV para análise.
-   Análise: Verificação de limites críticos (Temperatura > 30°C ou Umidade < 30%).
+   Loader/carga: Persistência dos dados em arquivos CSV.
+   Análise: Verificação simples de limites críticos (Temperatura > 30°C ou Umidade < 30%).
 
+*Projeto pessoal
